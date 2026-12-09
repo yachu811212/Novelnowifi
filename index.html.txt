@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="小說小鋪">
+<link rel="manifest" href="manifest.json">
+<title>小說小鋪</title>
+<style>
+:root{--bg:#FFF4EC;--card:#fff;--ink:#5b4636;--sub:#a58b78;--ac:#FF9EAA;--ac2:#FFD98E;--line:#f1d9c8;--r:24px;--fs:20px}
+:root[data-theme=night]{--bg:#1f2033;--card:#2a2c45;--ink:#e6e3f5;--sub:#9a98b8;--ac:#b79cff;--ac2:#ffcf8a;--line:#3d3f63}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:6px;font-size:20px}
+nav{display:flex;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px}
+nav button{border:0;background:none;padding:6px 14px;border-radius:999px}
+nav button.on{background:var(--ac);color:#fff}
+main{max-width:760px;margin:0 auto;padding:6px 14px 40px}
+.drop{display:flex;align-items:center;gap:12px;background:var(--card);border:3px dashed var(--ac);border-radius:var(--r);padding:14px 18px;cursor:pointer}
+.drop.over{background:var(--ac2)}
+.drop b{display:block}.drop small{color:var(--sub)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.chips button{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 14px}
+.chips button.on{background:var(--ac2);border-color:var(--ac2);color:#5b4636}
+.list.full{gap:12px}
+.item{background:var(--card);border:2px solid var(--line);box-shadow:0 5px 0 var(--line);border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.item .top{display:flex;align-items:center;gap:10px}
+.item .ttl{flex:1;min-width:0;font-size:17px;line-height:1.4;cursor:pointer;overflow-wrap:anywhere;border-left:8px solid hsl(var(--h) 70% 72%);padding-left:10px}
+.item .st{font-style:normal;font-size:12px;background:var(--bg);border-radius:999px;padding:0 10px;color:var(--sub);white-space:nowrap}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);border-radius:99px}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
+.acts{display:flex;gap:6px}
+.acts button{flex:1;border:2px solid var(--line);background:none;border-radius:999px;font-size:12px;padding:2px 0}
+.empty{text-align:center;color:var(--sub);padding:40px 10px}
+.tools{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.tools select,.tools button{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:5px 12px;font:inherit}
+.list{display:flex;flex-direction:column;gap:8px}
+.row2{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px;cursor:pointer}
+.row2 span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row2 button{border:0;background:var(--bg);border-radius:999px;padding:2px 10px;color:var(--sub)}
+#doc{background:var(--card);border-radius:var(--r);border:2px solid var(--line);padding:22px 20px 150px;margin-top:6px}
+#doc h2{font-size:1.15em;margin:0 0 18px;text-align:center}
+#txt{font:400 var(--fs)/1.95 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif;letter-spacing:.03em}
+#txt p{margin:0 0 .9em;text-indent:2em}
+.pager{display:flex;gap:10px;justify-content:center;margin-top:24px}
+.pager button,.sheet .x{background:var(--ac);color:#fff;border:0;border-radius:999px;padding:8px 22px}
+#fl{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(94%,520px);background:var(--card);border:2px solid var(--line);box-shadow:0 5px 0 var(--line);border-radius:28px;padding:8px 12px;z-index:8}
+.row{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.row button{border:2px solid var(--line);background:var(--bg);border-radius:999px;min-width:38px;height:38px;padding:0 8px;font-size:14px}
+.row .play{background:var(--ac);border-color:var(--ac);color:#fff;min-width:46px}
+.spd{margin-top:6px;font-size:13px;color:var(--sub);gap:8px}
+.spd input{flex:1;accent-color:var(--ac)}
+.spd b{color:var(--ink);min-width:2.6em;text-align:right;font-weight:500}
+header,#fl{transition:transform .3s,opacity .3s}
+body.focus header{transform:translateY(-140%);opacity:0;pointer-events:none}
+body.focus #fl{transform:translate(-50%,160%);opacity:0;pointer-events:none}
+#sp{display:none;position:fixed;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:8;align-items:center;gap:4px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:3px 6px;opacity:.75;font-size:14px}
+body.focus #sp{display:flex}
+#sp button{border:0;background:var(--bg);border-radius:999px;width:34px;height:34px;font-size:18px;line-height:1}
+#sp span{min-width:2.2em;text-align:center}
+.sheet{position:fixed;inset:0;background:rgba(40,30,50,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden],[hidden]{display:none!important}
+.sheet>div{background:var(--card);width:min(100%,560px);max-height:75vh;border-radius:28px 28px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px}
+.sheet h3{margin:0;text-align:center}
+#list{overflow:auto}
+#list button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:2px dotted var(--line);padding:10px 8px;border-radius:12px}
+#list button.on{background:var(--ac2);color:#5b4636}
+</style>
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span id="logo"></span><b>小說小鋪</b></div>
+  <nav hidden><button data-t="shelf">← 書櫃</button></nav>
+</header>
+
+<main id="shelf">
+  <label class="drop" id="drop">
+    <input type="file" id="file" accept=".txt,text/plain" multiple hidden>
+    <span id="dlogo"></span>
+    <span><b>上傳 txt 小說</b><small>點一下選檔，或把檔案拖進來。書會存在這台裝置的瀏覽器裡。</small></span>
+  </label>
+  <div class="chips" id="chips"></div>
+  <div class="tools"><select id="sort" aria-label="排序"><option value="recent">最近閱讀</option><option value="new">最新加入</option><option value="old">最早加入</option></select><button id="vw"></button></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<main id="read" hidden>
+  <div class="empty" id="empty"><div id="elogo"></div><p>還沒有選書，先到書櫃挑一本吧。</p></div>
+  <article id="doc" hidden>
+    <h2 id="ctitle"></h2>
+    <div id="txt"></div>
+    <div class="pager"><button id="pv">上一章</button><button id="nx">下一章</button></div>
+  </article>
+</main>
+
+<div id="fl" hidden>
+  <div class="row">
+    <button id="bPrev" aria-label="上一章">‹</button>
+    <button id="bToc" aria-label="目錄">📑</button>
+    <button id="bNext" aria-label="下一章">›</button>
+    <button id="bMinus" aria-label="縮小字型">A−</button>
+    <button id="bPlus" aria-label="放大字型">A＋</button>
+    <button id="bTheme" aria-label="切換模式">☀️</button>
+    <button id="bSpd" aria-label="切換捲動速度">1x</button>
+    <button id="bPlay" class="play" aria-label="自動捲動">▶</button>
+  </div>
+  <div class="row spd"><span>本章</span><input type="range" id="chPos" min="0" max="1000" value="0" aria-label="本章段落定位"><b id="cp">0%</b><span>全書 <em id="pl">0%</em></span></div>
+</div>
+
+<div id="sp"><button id="sMinus" aria-label="慢一點">−</button><span><b id="sv2">1x</b></span><button id="sPlus" aria-label="快一點">＋</button></div>
+
+<div class="sheet" id="toc" hidden>
+  <div><h3>目錄</h3><div id="list"></div><button class="x" id="tocX">關閉</button></div>
+</div>
+
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const ls={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const cat=(s=36)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64"><circle cx="43" cy="21" r="10" fill="#FFD98E"/><path d="M43 3v4M43 35v3M25 21h4M57 21h4M30 8l3 3M56 8l-3 3" stroke="#FFD98E" stroke-width="3" stroke-linecap="round"/><rect x="6" y="10" width="10" height="10" rx="3" fill="#FF9EAA" transform="rotate(-14 11 15)"/><rect x="3" y="50" width="8" height="8" rx="2.5" fill="#B7A5FF" transform="rotate(12 7 54)"/><g fill="#BFE3FF"><circle cx="20" cy="43" r="10"/><circle cx="33" cy="37" r="13"/><circle cx="47" cy="44" r="9"/><rect x="12" y="43" width="44" height="12" rx="6"/></g><circle cx="28" cy="45" r="2" fill="#5b4636"/><circle cx="38" cy="45" r="2" fill="#5b4636"/><path d="M31 48q2 2.5 4 0" stroke="#5b4636" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
+$('#logo').innerHTML=cat(34);$('#dlogo').innerHTML=cat(44);$('#elogo').innerHTML=cat(90);
+
+let db,books=[],cur=null,chs=[],T=1,ci=0,filter='all',auto=false,hold=false,seeking=false;
+let prog=ls.get('prog',{}),set=Object.assign({theme:null,size:20,speed:40},ls.get('set',{}));
+if(set.theme==='eye')set.theme='day';
+const themes=['day','night'],ticon={day:'☀️',night:'🌙'};
+function applyTheme(){const t=themes.includes(set.theme)?set.theme:(matchMedia('(prefers-color-scheme: dark)').matches?'night':'day');document.documentElement.dataset.theme=t;$('#bTheme').textContent=ticon[t];return t}
+function applySize(){document.documentElement.style.setProperty('--fs',set.size+'px')}
+const saveSet=()=>ls.set('set',set);
+
+/* IndexedDB */
+const openDB=()=>new Promise(res=>{try{const r=indexedDB.open('novels',1);r.onupgradeneeded=()=>r.result.createObjectStore('b',{keyPath:'id'});r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>res()}catch(e){res()}});
+const put=b=>new Promise(r=>{if(!db)return r();try{const t=db.transaction('b','readwrite');t.objectStore('b').put(b);t.oncomplete=t.onerror=()=>r()}catch(e){r()}});
+const del=id=>new Promise(r=>{if(!db)return r();try{const t=db.transaction('b','readwrite');t.objectStore('b').delete(id);t.oncomplete=t.onerror=()=>r()}catch(e){r()}});
+const all=()=>new Promise(r=>{if(!db)return r([]);try{const q=db.transaction('b').objectStore('b').getAll();q.onsuccess=()=>r(q.result);q.onerror=()=>r([])}catch(e){r([])}});
+
+/* 讀檔與章節 */
+const dec=async f=>decB(await f.arrayBuffer());
+function decB(b){let t=new TextDecoder('utf-8').decode(b);
+  if(t.includes('\uFFFD')){for(const e of['big5','gb18030']){try{const x=new TextDecoder(e).decode(b);if(!x.includes('\uFFFD')){t=x;break}}catch(_){}}}
+  return t.replace(/^\uFEFF/,'')}
+const re=/^(第\s*[零〇一二兩三四五六七八九十百千萬\d]+\s*[章回節卷集部篇].{0,30}|Chapter\s*\d+.{0,30}|序章|序言|楔子|前言|後記|尾聲|番外.{0,20})$/i;
+function parse(text,title){
+  const out=[];let c={t:title,p:[]};
+  for(const l of text.split(/\r?\n/)){const s=l.trim();if(!s)continue;
+    if(re.test(s)){if(c.p.length)out.push(c);c={t:s,p:[]}}else c.p.push(s)}
+  out.push(c);
+  if(out.length===1&&c.p.length>200){const p=c.p;out.length=0;for(let i=0;i<p.length;i+=80)out.push({t:`第 ${i/80+1} 段`,p:p.slice(i,i+80)})}
+  let s=0;out.forEach(x=>{x.n=x.p.reduce((a,b)=>a+b.length,0)||1;x.s=s;s+=x.n});
+  return{c:out,T:s||1}}
+async function addFiles(files){
+  for(const f of files){if(!/\.txt$/i.test(f.name)&&f.type!=='text/plain')continue;
+    const b={id:Date.now()+'-'+Math.random().toString(36).slice(2,6),title:f.name.replace(/\.txt$/i,''),text:await dec(f),added:Date.now()};
+    books.push(b);await put(b)}
+  render()}
+$('#file').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+const dz=$('#drop');
+['dragover','dragenter'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.add('over')}));
+['dragleave','drop'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.remove('over')}));
+dz.addEventListener('drop',e=>addFiles([...e.dataTransfer.files]));
+
+/* 書櫃 */
+const pg=id=>prog[id]||{pct:0};
+const status=b=>{const p=pg(b.id);return p.done?'done':p.pct>0?'ing':'new'};
+const names={all:'全部',new:'未讀',ing:'閱讀中',done:'已完成'};
+const fd=t=>t?new Date(t).toLocaleDateString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit'}):'';
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
+let armed=null;
+const cmp=(a,b)=>{const m=set.sort||'recent';if(m==='new')return b.added-a.added;if(m==='old')return a.added-b.added;return(pg(b.id).t||b.added)-(pg(a.id).t||a.added)};
+function render(){
+  $('#sort').value=set.sort||'recent';$('#vw').textContent=set.view==='list'?'☰ 詳細':'≡ 只看書名';
+  $('#chips').innerHTML=Object.keys(names).map(k=>{const n=k==='all'?books.length:books.filter(b=>status(b)===k).length;return`<button data-f="${k}" class="${filter===k?'on':''}">${names[k]} ${n}</button>`}).join('');
+  const list=books.filter(b=>filter==='all'||status(b)===filter).sort(cmp);
+  $('#grid').className=set.view==='list'?'list':'list full';
+  $('#grid').innerHTML=list.length&&set.view==='list'?list.map(b=>`<div class="row2" data-o="${b.id}"><span>${esc(b.title)}</span><button data-x="${b.id}">${armed===b.id?'確定刪除？':'✕'}</button></div>`).join(''):list.length?list.map(b=>{const p=pg(b.id),st=status(b),pct=p.done?100:Math.floor(p.pct||0);
+    return`<div class="item"><div class="top"><span class="ttl" data-o="${b.id}" style="--h:${hue(b.title)}">${esc(b.title)}</span><i class="st">${st==='done'?'已完成 ✓':st==='ing'?'閱讀中':'未讀'}</i></div>
+    <div class="bar"><i style="width:${pct}%"></i></div><div class="meta"><span>已讀 ${pct}%</span><span>加入 ${fd(b.added)}</span></div>
+    <div class="acts"><button data-d="${b.id}">${p.done?'改回閱讀中':'標為已完成'}</button><button data-x="${b.id}">${armed===b.id?'確定刪除？':'刪除'}</button></div></div>`}).join(''):
+    `<div class="empty" style="grid-column:1/-1">${cat(80)}<p>${books.length?'這個分類沒有書喔':'書櫃空空的，上傳第一本小說吧'}</p></div>`;
+}
+$('#chips').onclick=e=>{const f=e.target.dataset.f;if(f){filter=f;render()}};
+$('#grid').onclick=async e=>{
+  const o=e.target.closest('[data-o]');if(o&&!e.target.dataset.x)return openBook(o.dataset.o);
+  const d=e.target.dataset.d,x=e.target.dataset.x;
+  if(d){const p=prog[d]||(prog[d]={pct:0});p.done=!p.done;if(p.done)p.pct=100;else if(p.pct>=99.5)p.pct=0,p.ch=0,p.f=0;ls.set('prog',prog);render()}
+  if(x){if(armed===x){await del(x);books=books.filter(b=>b.id!==x);delete prog[x];ls.set('prog',prog);armed=null}else armed=x;render()}};
+
+/* 分頁 */
+function tab(t){document.querySelector('nav').hidden=t==='shelf';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  $('#shelf').hidden=t!=='shelf';$('#read').hidden=t!=='read';$('#fl').hidden=!(t==='read'&&cur);
+  if(t==='shelf'){stop();render();scrollTo(0,0)}}
+document.querySelector('nav').onclick=e=>{const t=e.target.dataset.t;if(t){if(t==='read'&&cur)tab('read');else if(t==='read'){tab('read');$('#fl').hidden=true}else tab('shelf')}};
+
+/* 閱讀與章節內定位 */
+const tot=()=>document.documentElement.scrollHeight-innerHeight;
+function openBook(id){cur=books.find(b=>b.id===id);const r=parse(cur.text,cur.title);chs=r.c;T=r.T;
+  const p=pg(id);$('#empty').hidden=true;$('#doc').hidden=false;tab('read');
+  show(Math.min(p.ch||0,chs.length-1),p.f||0)}
+function show(i,f=0){ci=i;const c=chs[i];$('#ctitle').textContent=c.t;
+  $('#txt').innerHTML=c.p.map(p=>`<p>${esc(p)}</p>`).join('');
+  $('#pv').disabled=$('#bPrev').disabled=i===0;
+  $('#bNext').disabled=i===chs.length-1;
+  $('#nx').textContent=i===chs.length-1?'讀完了 🎉':'下一章';
+  const go=()=>scrollTo(0,f*tot());go();requestAnimationFrame(()=>{go();save()})}
+let st;function save(){if(!cur||$('#read').hidden)return;const t=tot();const f=t<8?1:Math.min(1,Math.max(0,scrollY/t));const c=chs[ci];
+  const p=prog[cur.id]||(prog[cur.id]={});p.ch=ci;p.f=f;p.pct=Math.min(100,(c.s+f*c.n)/T*100);p.t=Date.now();
+  if(p.pct>=99.5&&ci===chs.length-1)p.done=true;
+  if(!seeking){$('#chPos').value=Math.round(f*1000);$('#cp').textContent=Math.round(f*100)+'%'}
+  $('#pl').textContent=(p.done?100:Math.floor(p.pct))+'%';ls.set('prog',prog)}
+addEventListener('scroll',()=>{if(!seeking){const t=tot();const f=t<8?1:Math.min(1,Math.max(0,scrollY/t));$('#chPos').value=Math.round(f*1000);$('#cp').textContent=Math.round(f*100)+'%'}clearTimeout(st);st=setTimeout(save,250)},{passive:true});
+document.addEventListener('visibilitychange',save);addEventListener('pagehide',save);
+
+/* 快捷上一章／下一章 */
+const prevCh=()=>{if(ci>0)show(ci-1,0)};
+const nextCh=()=>{if(ci<chs.length-1)show(ci+1,0)};
+$('#pv').onclick=$('#bPrev').onclick=prevCh;
+$('#bNext').onclick=nextCh;
+$('#nx').onclick=()=>{if(ci<chs.length-1)show(ci+1,0);else{const p=prog[cur.id];p.done=true;p.pct=100;ls.set('prog',prog);stop();tab('shelf')}};
+
+/* 本章段落定位滑桿 */
+const posEl=$('#chPos');
+posEl.addEventListener('pointerdown',()=>seeking=true);
+['pointerup','pointercancel','change'].forEach(ev=>posEl.addEventListener(ev,()=>{seeking=false;save()}));
+posEl.oninput=e=>{const f=+e.target.value/1000;$('#cp').textContent=Math.round(f*100)+'%';scrollTo(0,f*tot())};
+
+/* 簡易自動捲動 */
+const speeds=[30,60,100,150],sLabels=['1x','2x','3x','4x'];
+let last=0,acc=0;
+function tick(t){if(!auto)return;const dt=Math.min(.1,(t-last)/1000);last=t;acc+=set.speed*dt;const n=Math.floor(acc);
+  if(n>0){acc-=n;scrollBy(0,n)}
+  if(scrollY>=tot()-1&&!hold){hold=true;setTimeout(()=>{hold=false;if(!auto)return;if(ci<chs.length-1)show(ci+1,0);else{$('#nx').click()}},900)}
+  requestAnimationFrame(tick)}
+function play(){document.body.classList.add('focus');auto=true;last=performance.now();$('#bPlay').textContent='⏸';requestAnimationFrame(tick)}
+function stop(){document.body.classList.remove('focus');auto=false;$('#bPlay').textContent='▶'}
+$('#bPlay').onclick=()=>auto?stop():play();
+$('#read').addEventListener('click',e=>{if(auto&&!e.target.closest('button'))stop()});
+function spdUi(){
+  let idx=speeds.findIndex(v=>v>=set.speed);if(idx<0)idx=speeds.length-1;
+  const lbl=sLabels[idx];
+  $('#bSpd').textContent=$('#sv2').textContent=lbl;
+}
+function spdSet(v){set.speed=Math.max(20,Math.min(180,v));spdUi();saveSet()}
+spdUi();
+$('#bSpd').onclick=()=>{
+  let idx=speeds.findIndex(v=>v>=set.speed);
+  const next=speeds[(idx+1)%speeds.length];
+  spdSet(next);
+};
+$('#sMinus').onclick=()=>spdSet(set.speed-15);
+$('#sPlus').onclick=()=>spdSet(set.speed+15);
+$('#bMinus').onclick=()=>{set.size=Math.max(14,set.size-2);applySize();saveSet();keep()};
+$('#bPlus').onclick=()=>{set.size=Math.min(36,set.size+2);applySize();saveSet();keep()};
+function keep(){const p=prog[cur.id]||{f:0};const f=p.f||0;requestAnimationFrame(()=>scrollTo(0,f*tot()))}
+$('#bTheme').onclick=()=>{const t=document.documentElement.dataset.theme;set.theme=themes[(themes.indexOf(t)+1)%2];applyTheme();saveSet()};
+
+/* 目錄 */
+$('#bToc').onclick=()=>{$('#list').innerHTML=chs.map((c,i)=>`<button data-i="${i}" class="${i===ci?'on':''}">${esc(c.t)}</button>`).join('');$('#toc').hidden=false;
+  const on=$('#list .on');if(on)on.scrollIntoView({block:'center'})};
+$('#list').onclick=e=>{const i=e.target.dataset.i;if(i!=null){$('#toc').hidden=true;show(+i,0)}};
+$('#tocX').onclick=()=>$('#toc').hidden=true;
+$('#toc').onclick=e=>{if(e.target.id==='toc')$('#toc').hidden=true};
+
+/* 啟動 */
+applyTheme();applySize();
+$('#sort').onchange=e=>{set.sort=e.target.value;saveSet();render()};
+$('#vw').onclick=()=>{set.view=set.view==='list'?'grid':'list';saveSet();render()};
+openDB().then(all).then(r=>{books=r;render()});
+</script>
+</body>
+</html>
